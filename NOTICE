@@ -1,0 +1,24 @@
+NOTE ON CARD DATA AND IMAGES
+
+The AGPL-3.0 license in LICENSE covers the Meowmir source code only.
+
+Magic: The Gathering card data is provided by Scryfall under Wizards of the
+Coast's Fan Content Policy; card names, text, mana symbols, and artwork are the
+property of Wizards of the Coast LLC. Meowmir is unofficial Fan Content
+permitted under the Fan Content Policy. Not approved/endorsed by Wizards.
+Portions of the materials used are property of Wizards of the Coast.
+(c) Wizards of the Coast LLC.
+
+No card data, bulk JSON, or card images are distributed with this source. Card
+images are fetched from Scryfall at runtime and cached on-device.
+
+
+THIRD-PARTY COMPONENTS
+
+  Mana font          Andrew Gioia — SIL Open Font License 1.1
+                     https://github.com/andrewgioia/mana
+
+  GRDB.swift         Gwendal Roue — MIT License
+                     https://github.com/groue/GRDB.swift
+
+  Printer protocol   Ported from rbaron/catprinter and NaitLee/Cat-Printer.

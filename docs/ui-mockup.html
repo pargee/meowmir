@@ -1,0 +1,3153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meowmir — Interactive iOS UI Concept</title>
+<style>
+  :root {
+    --page-bg: #ECEAE3;
+    --page-ink: #16161B;
+    --page-muted: #5F5E68;
+    --page-border: rgba(20, 20, 28, 0.10);
+    --page-card: rgba(255, 255, 255, 0.72);
+
+    /* App Light Theme: "Thermal Stock" */
+    --bg: #F5F4EF;
+    --bg-elevated: #FFFFFF;
+    --bg-recessed: #ECEAE2;
+    --bg-pill: rgba(20, 20, 26, 0.055);
+    --ink: #141418;
+    --ink-2: #5E5D66;
+    --ink-3: #8D8C96;
+    --border: rgba(20, 20, 28, 0.09);
+    --border-strong: rgba(20, 20, 28, 0.16);
+    --accent: #5A67EE;
+    --accent-soft: rgba(90, 103, 238, 0.12);
+    --accent-ink: #FFFFFF;
+    --green: #16A34A;
+    --green-soft: rgba(22, 163, 74, 0.12);
+    --amber: #D97706;
+    --amber-soft: rgba(217, 119, 6, 0.12);
+    --danger: #DC2626;
+    --mana-disc-bg: linear-gradient(180deg, #E8E6DC 0%, #DBD8CB 100%);
+    --mana-disc-border: rgba(20, 20, 28, 0.12);
+    --mana-disc-shadow: inset 0 1px 0 rgba(255,255,255,0.75), 0 4px 14px rgba(20,20,28,0.08);
+    --tab-bg: rgba(245, 244, 239, 0.88);
+    --card-shadow: 0 1px 2px rgba(20,20,28,0.04), 0 8px 24px rgba(20,20,28,0.05);
+    --key-bg: #FFFFFF;
+    --key-shadow: 0 1px 2px rgba(20,20,28,0.08), inset 0 -1px 0 rgba(20,20,28,0.06);
+  }
+
+  .phone-screen.dark {
+    /* App Dark Theme: "Tabletop Slate" */
+    --bg: #0E0F12;
+    --bg-elevated: #18191F;
+    --bg-recessed: #121318;
+    --bg-pill: rgba(255, 255, 255, 0.075);
+    --ink: #F4F3EE;
+    --ink-2: #9A99A4;
+    --ink-3: #666570;
+    --border: rgba(255, 255, 255, 0.085);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --accent: #7380F8;
+    --accent-soft: rgba(115, 128, 248, 0.18);
+    --accent-ink: #FFFFFF;
+    --green: #22C55E;
+    --green-soft: rgba(34, 197, 94, 0.16);
+    --amber: #F59E0B;
+    --amber-soft: rgba(245, 158, 11, 0.16);
+    --danger: #F87171;
+    --mana-disc-bg: linear-gradient(180deg, #272933 0%, #1D1E26 100%);
+    --mana-disc-border: rgba(255, 255, 255, 0.11);
+    --mana-disc-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 8px 24px rgba(0,0,0,0.45);
+    --tab-bg: rgba(14, 15, 18, 0.88);
+    --card-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 12px 28px rgba(0,0,0,0.32);
+    --key-bg: #22242D;
+    --key-shadow: 0 2px 6px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--page-bg);
+    background-image: radial-gradient(rgba(20, 20, 28, 0.07) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--page-ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px;
+  }
+
+  .studio {
+    display: grid;
+    grid-template-columns: minmax(300px, 380px) auto;
+    gap: 44px;
+    align-items: start;
+    max-width: 960px;
+    width: 100%;
+  }
+
+  @media (max-width: 860px) {
+    .studio {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 28px;
+    }
+    .panel { order: 2; max-width: 420px; width: 100%; }
+    .device-col { order: 1; }
+  }
+
+  /* Left Design Control & Rationale Panel */
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 8px;
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .app-icon-preview {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #6875F5 0%, #4C58D8 100%);
+    box-shadow: 0 8px 20px rgba(76, 88, 216, 0.30), inset 0 1px 0 rgba(255,255,255,0.28);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .brand-lockup h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .brand-lockup p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--page-muted);
+  }
+
+  .info-card {
+    background: var(--page-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--page-border);
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .info-card h2 {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--page-muted);
+  }
+
+  .control-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .studio-btn {
+    appearance: none;
+    border: 1px solid var(--page-border);
+    background: rgba(255,255,255,0.85);
+    color: var(--page-ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 9px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .studio-btn:hover { background: #FFFFFF; transform: translateY(-0.5px); }
+  .studio-btn.active {
+    background: #16161B;
+    color: #FFFFFF;
+    border-color: #16161B;
+  }
+
+  .scenario-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .scenario-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: rgba(255,255,255,0.55);
+    color: var(--page-ink);
+    text-align: left;
+    font-family: inherit;
+    padding: 9px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .scenario-btn:hover {
+    background: #FFFFFF;
+    border-color: var(--page-border);
+  }
+
+  .scenario-btn .sc-title {
+    font-size: 13px;
+    font-weight: 600;
+    display: block;
+  }
+
+  .scenario-btn .sc-sub {
+    font-size: 11.5px;
+    color: var(--page-muted);
+    display: block;
+    margin-top: 1px;
+  }
+
+  .scenario-btn .sc-arrow {
+    color: var(--page-muted);
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .notes-list {
+    margin: 0;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--page-muted);
+  }
+
+  .notes-list strong { color: var(--page-ink); }
+
+  /* iPhone 16 Pro Hardware Frame */
+  .device-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .iphone-bezel {
+    width: 393px;
+    height: 832px;
+    border-radius: 54px;
+    background: #161619;
+    padding: 11px;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.14) inset,
+      0 28px 70px rgba(15, 15, 22, 0.28),
+      0 6px 20px rgba(15, 15, 22, 0.14);
+    position: relative;
+  }
+
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 44px;
+    background: var(--bg);
+    color: var(--ink);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.25s ease, color 0.25s ease;
+    user-select: none;
+  }
+
+  /* Status Bar + Dynamic Island */
+  .status-bar {
+    height: 50px;
+    padding: 14px 26px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 20;
+  }
+
+  .dynamic-island {
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    width: 116px;
+    height: 32px;
+    border-radius: 20px;
+    background: #000000;
+  }
+
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  /* Main App Scroll/Viewport */
+  .app-viewport {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tab-pane {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+  }
+  .tab-pane::-webkit-scrollbar { display: none; }
+  .tab-pane.active { display: flex; }
+
+  /* Play Screen Top Nav */
+  .play-header {
+    padding: 8px 18px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-brand .cat-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+  }
+
+  .header-brand .brand-name {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .icon-pill-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--ink-2);
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .icon-pill-btn:active { transform: scale(0.93); }
+
+  .printer-chip {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--ink);
+    height: 30px;
+    padding: 0 11px 0 9px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .printer-chip:active { transform: scale(0.96); }
+
+  .led-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--ink-3);
+    flex-shrink: 0;
+  }
+  .led-dot.connected {
+    background: var(--green);
+    box-shadow: 0 0 0 3px var(--green-soft);
+  }
+
+  /* Play Body */
+  .play-body {
+    flex: 1;
+    padding: 4px 18px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .play-body.mode-classic .mv-instrument {
+    margin-top: auto;
+    margin-bottom: auto;
+    padding: 18px 16px 16px;
+  }
+
+  /* Segmented Mode Switcher */
+  .mode-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .segmented {
+    flex: 1;
+    background: var(--bg-recessed);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+
+  .seg-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 0;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  .seg-btn.active {
+    background: var(--bg-elevated);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 0 0 0.5px var(--border);
+  }
+
+  .rules-gear-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--ink);
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .rules-gear-btn:active { transform: scale(0.96); }
+  .rules-gear-btn.hidden { display: none; }
+
+  .badge-count {
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 999px;
+  }
+
+  /* Mana Value Instrument Card */
+  .mv-instrument {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 14px 16px 14px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mv-instrument::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--border) 0.9px, transparent 0.9px);
+    background-size: 12px 12px;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .mv-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+
+  .mv-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .odds-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--bg-pill);
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .odds-pill.empty {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+
+  .mv-stepper-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 6px 0 4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hw-step-btn {
+    appearance: none;
+    width: 54px;
+    height: 54px;
+    border-radius: 18px;
+    border: 1px solid var(--border-strong);
+    background: var(--key-bg);
+    color: var(--ink);
+    box-shadow: var(--key-shadow);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+  }
+  .hw-step-btn:active:not(:disabled) { transform: scale(0.92); }
+  .hw-step-btn:disabled { opacity: 0.32; cursor: default; }
+
+  .mana-medallion {
+    width: 108px;
+    height: 108px;
+    border-radius: 999px;
+    background: var(--mana-disc-bg);
+    border: 1.5px solid var(--mana-disc-border);
+    box-shadow: var(--mana-disc-shadow);
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+
+  .mana-medallion::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 999px;
+    border: 1px dashed var(--border-strong);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .mana-number {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Display", system-ui, sans-serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mana-number.bump { transform: scale(1.09); }
+
+  /* Quick-Jump Mana Ruler */
+  .mana-ruler {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 2px 1px 2px;
+    scrollbar-width: none;
+    position: relative;
+    z-index: 1;
+  }
+  .mana-ruler::-webkit-scrollbar { display: none; }
+
+  .ruler-tick {
+    appearance: none;
+    border: 1px solid transparent;
+    background: var(--bg-pill);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    min-width: 30px;
+    height: 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+    transition: all 0.14s ease;
+  }
+
+  .ruler-tick.active {
+    background: var(--accent);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(90, 103, 238, 0.32);
+  }
+
+  .ruler-tick.has-land::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--green);
+  }
+  .ruler-tick.active.has-land::after { background: #FFFFFF; }
+
+  .ruler-tick.zero-cards {
+    opacity: 0.42;
+    text-decoration: line-through;
+  }
+
+  .mv-sub-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--ink-2);
+    padding-top: 2px;
+    border-top: 1px dashed var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  .land-unlock-tag {
+    color: var(--green);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Inline Custom Panel */
+  .custom-tray {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 12px 14px;
+    box-shadow: var(--card-shadow);
+    display: none;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .custom-tray.visible { display: flex; }
+
+  .tray-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .type-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 1px;
+  }
+  .type-strip::-webkit-scrollbar { display: none; }
+
+  .type-chip {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg-recessed);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.14s ease;
+  }
+
+  .type-chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .type-chip.land-chip {
+    border-color: rgba(22, 163, 74, 0.35);
+    color: var(--green);
+    background: var(--green-soft);
+  }
+  .type-chip.land-chip.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #FFFFFF;
+  }
+  .type-chip.land-chip.locked {
+    opacity: 0.42;
+    border-style: dashed;
+    color: var(--ink-3);
+    background: transparent;
+    border-color: var(--border-strong);
+  }
+
+  /* WUBRG + C Color Pips */
+  .pip-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .pip-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mana-pip-btn {
+    appearance: none;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.15s ease, filter 0.15s ease;
+    padding: 0;
+    position: relative;
+  }
+  .mana-pip-btn:active { transform: scale(0.9); }
+  .mana-pip-btn.off {
+    opacity: 0.28;
+    filter: grayscale(0.85);
+  }
+
+  .pip-W { background: #EFE3B8; color: #1A1916; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
+  .pip-U { background: #2273B8; color: #FFFFFF; }
+  .pip-B { background: #2D292A; color: #F2EFE9; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.16); }
+  .pip-R { background: #CF4330; color: #FFFFFF; }
+  .pip-G { background: #3D8040; color: #FFFFFF; }
+  .pip-C { background: #9B9AA3; color: #16161B; }
+
+  .pip-summary {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  /* Classic Info Hint (compact thermal slip strip) */
+  .classic-strip {
+    background: var(--bg-elevated);
+    border: 1px dashed var(--border-strong);
+    border-radius: 14px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .classic-strip.hidden { display: none; }
+
+  .classic-strip-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .classic-strip-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .classic-strip-sub {
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+
+  .last-pull-mini {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 5px 9px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Bottom Action Dock */
+  .action-dock {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .print-intent-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+  .print-intent-bar.visible { display: flex; }
+
+  .print-intent-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* iOS Switch */
+  .ios-switch {
+    width: 42px;
+    height: 25px;
+    border-radius: 999px;
+    background: var(--bg-recessed);
+    border: 1px solid var(--border-strong);
+    position: relative;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+    flex-shrink: 0;
+  }
+  .ios-switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 19px;
+    height: 19px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ios-switch.on {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .ios-switch.on::after { transform: translateX(17px); }
+
+  .generate-cta {
+    appearance: none;
+    border: none;
+    width: 100%;
+    height: 54px;
+    border-radius: 16px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(90, 103, 238, 0.30), inset 0 1px 0 rgba(255,255,255,0.25);
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  .generate-cta:active:not(:disabled) { transform: scale(0.985); }
+  .generate-cta:disabled {
+    opacity: 0.42;
+    cursor: default;
+    box-shadow: none;
+  }
+
+  .cta-cost-pill {
+    background: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding: 4px 10px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Tab Bar */
+  .tab-bar {
+    height: 76px;
+    padding: 8px 10px 20px;
+    background: var(--tab-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 15;
+  }
+
+  .tab-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-3);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    position: relative;
+  }
+  .tab-btn.active { color: var(--accent); }
+
+  .tab-badge-dot {
+    position: absolute;
+    top: 3px;
+    right: calc(50% - 16px);
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--amber);
+  }
+
+  .home-indicator {
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 128px;
+    height: 4.5px;
+    border-radius: 999px;
+    background: var(--ink);
+    opacity: 0.22;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  /* Secondary Tabs Common Header */
+  .screen-header {
+    padding: 8px 18px 10px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .screen-header h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+  }
+
+  /* Search Tab */
+  .search-wrap {
+    padding: 0 18px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .search-input-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: 13px;
+    padding: 0 12px;
+    height: 40px;
+  }
+
+  .search-input-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    width: 100%;
+  }
+
+  .card-list {
+    padding: 0 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card-row {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  .card-row:active { transform: scale(0.985); }
+
+  .card-thumb {
+    width: 48px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--bg-recessed);
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+    border: 1px solid var(--border);
+  }
+  .card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card-row-meta {
+    flex: 1;
+    min-width: 0;
+  }
+  .card-row-name {
+    font-size: 14px;
+    font-weight: 650;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-row-type {
+    font-size: 11.5px;
+    color: var(--ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 1px;
+  }
+
+  .cost-tag {
+    font-family: "SF Mono", ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-2);
+    background: var(--bg-pill);
+    padding: 3px 7px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .token-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 6px;
+    border-radius: 5px;
+    margin-left: 5px;
+  }
+
+  /* History Tab */
+  .history-summary-bar {
+    margin: 0 18px 10px;
+    padding: 10px 13px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .history-summary-bar strong { color: var(--ink); }
+
+  .mv-mini-disc {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--mana-disc-bg);
+    border: 1px solid var(--mana-disc-border);
+    display: grid;
+    place-items: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .text-action-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--danger);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 6px;
+  }
+
+  .mini-reprint-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg-recessed);
+    color: var(--ink-2);
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Settings Tab */
+  .settings-scroll {
+    padding: 0 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .settings-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 6px 6px;
+  }
+
+  .settings-group {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .settings-row {
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .settings-row:last-child { border-bottom: none; }
+
+  .settings-row-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .settings-row-title {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .settings-row-sub {
+    font-size: 11px;
+    color: var(--ink-2);
+    line-height: 1.35;
+  }
+
+  .mini-seg {
+    display: inline-flex;
+    background: var(--bg-recessed);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+  .mini-seg button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .mini-seg button.active {
+    background: var(--bg-elevated);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+
+  /* Live Thermal Receipt Preview (Settings & CardStage) */
+  .receipt-stage-box {
+    background: var(--bg-recessed);
+    padding: 14px;
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .thermal-slip {
+    width: 214px;
+    background: #FAF9F4;
+    color: #111111;
+    padding: 12px 11px 14px;
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+    position: relative;
+    /* Serrated receipt edges */
+    clip-path: polygon(
+      0% 4px, 4% 0%, 8% 4px, 12% 0%, 16% 4px, 20% 0%, 24% 4px, 28% 0%, 32% 4px, 36% 0%,
+      40% 4px, 44% 0%, 48% 4px, 52% 0%, 56% 4px, 60% 0%, 64% 4px, 68% 0%, 72% 4px, 76% 0%,
+      80% 4px, 84% 0%, 88% 4px, 92% 0%, 96% 4px, 100% 0%,
+      100% calc(100% - 4px), 96% 100%, 92% calc(100% - 4px), 88% 100%, 84% calc(100% - 4px),
+      80% 100%, 76% calc(100% - 4px), 72% 100%, 68% calc(100% - 4px), 64% 100%, 60% calc(100% - 4px),
+      56% 100%, 52% calc(100% - 4px), 48% 100%, 44% calc(100% - 4px), 40% 100%, 36% calc(100% - 4px),
+      32% 100%, 28% calc(100% - 4px), 24% 100%, 20% calc(100% - 4px), 16% 100%, 12% calc(100% - 4px),
+      8% 100%, 4% calc(100% - 4px), 0% 100%
+    );
+  }
+
+  .slip-name {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .slip-cost {
+    font-size: 10.5px;
+    font-weight: 700;
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .slip-pip {
+    display: inline-grid;
+    place-items: center;
+    width: 13px;
+    height: 13px;
+    border-radius: 999px;
+    border: 1.5px solid #111;
+    font-size: 8.5px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .slip-art {
+    margin: 7px 0;
+    width: 100%;
+    height: 92px;
+    border: 1.5px solid #111;
+    overflow: hidden;
+    position: relative;
+    background: #E5E5E0;
+  }
+  .slip-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(210%) brightness(106%);
+    image-rendering: pixelated;
+  }
+  .slip-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(0,0,0,0.45) 0.75px, transparent 0.75px);
+    background-size: 2.5px 2.5px;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  .slip-type {
+    font-size: 9px;
+    font-weight: 700;
+    border-top: 1px solid #111;
+    border-bottom: 1px solid #111;
+    padding: 3px 0;
+    margin: 5px 0;
+  }
+
+  .slip-oracle {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    font-size: 9.5px;
+    line-height: 1.32;
+    white-space: pre-line;
+  }
+  .slip-oracle.sz-s { font-size: 8.5px; }
+  .slip-oracle.sz-m { font-size: 9.8px; }
+  .slip-oracle.sz-l { font-size: 11.2px; }
+
+  .slip-pt {
+    margin-top: 7px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .slip-pt span {
+    border: 1.5px solid #111;
+    padding: 1px 6px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .slip-fold-line {
+    margin: 8px -11px 6px;
+    border-top: 1.5px dashed #111;
+    text-align: center;
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    padding-top: 3px;
+    color: #444;
+  }
+
+  /* =========================================================
+     CARD STAGE OVERLAY (Roll -> Face-Down -> Reveal -> Flip)
+     ========================================================= */
+  .stage-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    background: rgba(10, 11, 16, 0.78);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    display: none;
+    flex-direction: column;
+    color: #F4F3EE;
+    padding: 54px 20px 30px;
+    opacity: 0;
+    transition: opacity 0.24s ease;
+  }
+  .stage-overlay.open {
+    display: flex;
+    opacity: 1;
+  }
+
+  .stage-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 34px;
+  }
+
+  .stage-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .stage-pill {
+    font-size: 11.5px;
+    font-weight: 650;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .stage-pill.cast { background: rgba(115, 128, 248, 0.28); border-color: rgba(115, 128, 248, 0.45); }
+
+  .stage-close {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.12);
+    color: #FFFFFF;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    font-size: 15px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .stage-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    position: relative;
+  }
+
+  /* Printing progress strip */
+  .thermal-feed-pill {
+    display: none;
+    align-items: center;
+    gap: 9px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 12px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    width: 282px;
+  }
+  .thermal-feed-pill.visible { display: flex; }
+
+  .feed-bar-track {
+    flex: 1;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.16);
+    overflow: hidden;
+  }
+  .feed-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: #22C55E;
+    border-radius: 999px;
+    transition: width 0.2s linear;
+  }
+
+  /* 3D Card Container */
+  .card-3d-scene {
+    width: 284px;
+    height: 396px;
+    perspective: 1100px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .card-3d-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card-3d-inner.flipped { transform: rotateY(180deg); }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.14);
+  }
+
+  .card-face-front {
+    transform: rotateY(180deg);
+    background: #1A1B22;
+  }
+
+  .card-face-back img,
+  .card-face-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Original Geometric Meowmir Card Back (IP-Clean!) */
+  .meowmir-card-back {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 42%, #24273A 0%, #141621 70%, #0E1018 100%);
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-back-frame {
+    flex: 1;
+    border: 1.5px solid rgba(154, 165, 255, 0.35);
+    border-radius: 10px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    background-image: radial-gradient(rgba(154, 165, 255, 0.12) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+
+  .card-back-frame::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 0.75px solid rgba(154, 165, 255, 0.20);
+    border-radius: 6px;
+  }
+
+  .card-back-emblem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 1;
+  }
+
+  .card-back-ring {
+    width: 108px;
+    height: 108px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(154, 165, 255, 0.42);
+    background: rgba(14, 16, 24, 0.75);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 36px rgba(115, 128, 248, 0.18);
+  }
+
+  .card-back-wordmark {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(226, 229, 255, 0.65);
+  }
+
+  /* Roll Reel Animation Overlay inside scene */
+  .roll-reel-overlay {
+    position: absolute;
+    inset: -12px -40px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 5;
+  }
+  .roll-reel-overlay.active { display: flex; }
+
+  .reel-track {
+    display: flex;
+    gap: 14px;
+    animation: reelSpin 0.95s cubic-bezier(0.12, 0.85, 0.22, 1) forwards;
+  }
+
+  @keyframes reelSpin {
+    0% { transform: translateX(460px); filter: blur(2.5px); }
+    65% { filter: blur(0.6px); }
+    100% { transform: translateX(0px); filter: blur(0px); }
+  }
+
+  .reel-ghost-card {
+    width: 284px;
+    height: 396px;
+    border-radius: 16px;
+    flex-shrink: 0;
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+  .reel-ghost-card.center { opacity: 1; transform: scale(1); }
+
+  /* Slip Preview Mode inside CardStage */
+  .stage-slip-view {
+    display: none;
+    width: 284px;
+    height: 396px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 14px;
+  }
+  .stage-slip-view.active { display: flex; }
+
+  .stage-caption {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(244, 243, 238, 0.78);
+    min-height: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stage-dock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.25s ease;
+  }
+  .stage-dock.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .dock-btn {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.12);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 650;
+    height: 44px;
+    padding: 0 13px;
+    border-radius: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: background 0.14s ease, transform 0.1s ease;
+  }
+  .dock-btn:active { transform: scale(0.95); }
+  .dock-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .dock-btn.active {
+    background: #FFFFFF;
+    color: #141418;
+    border-color: #FFFFFF;
+  }
+
+  /* Bottom Sheet inside Phone */
+  .sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 45;
+    background: rgba(0,0,0,0.45);
+    display: none;
+    align-items: flex-end;
+  }
+  .sheet-backdrop.open { display: flex; }
+
+  .ios-sheet {
+    width: 100%;
+    max-height: 82%;
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 24px 24px 0 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes sheetUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  .sheet-header {
+    padding: 14px 18px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sheet-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .sheet-done {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sheet-body {
+    padding: 14px 18px 28px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 13px;
+    line-height: 1.48;
+  }
+
+  .qr-box {
+    width: 148px;
+    height: 148px;
+    margin: 4px auto;
+    background: #FFFFFF;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+  }
+
+  .toast {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    background: #141418;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="studio">
+  <!-- LEFT: Interactive Showcase Controls & Design Rationale -->
+  <aside class="panel">
+    <div class="brand-lockup">
+      <div class="app-icon-preview" title="Proposed App Icon: geometric cat-ear thermal printer">
+        <!-- Minimal Geometric Cat-Printer Icon -->
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+          <path d="M7 13L10 6L15 10.5H21L26 6L29 13V23C29 25.2 27.2 27 25 27H11C8.8 27 7 25.2 7 23V13Z" stroke="white" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="13.5" cy="16.5" r="1.6" fill="white"/>
+          <circle cx="22.5" cy="16.5" r="1.6" fill="white"/>
+          <path d="M16 19.5C16.8 20.4 17.6 20.4 18 19.5C18.4 20.4 19.2 20.4 20 19.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.5 27V31.5L14.3 30.2L16.1 31.5L18 30.2L19.9 31.5L21.7 30.2L23.5 31.5V27" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Meowmir — UI Concept</h1>
+        <p>Tabletop Instrument × Thermal Print Shop</p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2>Environment Controls</h2>
+      <div class="control-grid">
+        <button class="studio-btn active" id="btnLight" onclick="setAppearance('light')">☀︎ Thermal Light</button>
+        <button class="studio-btn" id="btnDark" onclick="setAppearance('dark')">☾ Tabletop Dark</button>
+        <button class="studio-btn active" id="btnPrinterOn" onclick="setPrinter(true)">● MX06 Connected</button>
+        <button class="studio-btn" id="btnPrinterOff" onclick="setPrinter(false)">○ Screen Only</button>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2>Jump to Key Moments</h2>
+      <div class="scenario-list">
+        <button class="scenario-btn" onclick="jumpScenario('classic')">
+          <span>
+            <span class="sc-title">1. Generate — Classic Momir</span>
+            <span class="sc-sub">Mana medallion, quick-jump ruler, live 1-in-N odds</span>
+          </span>
+          <span class="sc-arrow">→</span>
+        </button>
+        <button class="scenario-btn" onclick="jumpScenario('custom')">
+          <span>
+            <span class="sc-title">2. Generate — Custom + Land @ X=4</span>
+            <span class="sc-sub">Inline types, WUBRG+{C} pips, Land unlocked</span>
+          </span>
+          <span class="sc-arrow">→</span>
+        </button>
+        <button class="scenario-btn" onclick="jumpScenario('dfc')">
+          <span>
+            <span class="sc-title">3. CardStage — Roll → Print → DFC Flip</span>
+            <span class="sc-sub">Huntmaster // Ravager with live thermal feed &amp; 3D flip</span>
+          </span>
+          <span class="sc-arrow">→</span>
+        </button>
+        <button class="scenario-btn" onclick="jumpScenario('slip')">
+          <span>
+            <span class="sc-title">4. Thermal Slip Preview (1-bit Dither)</span>
+            <span class="sc-sub">Exact 57mm receipt layout right on the reveal stage</span>
+          </span>
+          <span class="sc-arrow">→</span>
+        </button>
+        <button class="scenario-btn" onclick="jumpScenario('settings')">
+          <span>
+            <span class="sc-title">5. Settings — Live Print Layout Preview</span>
+            <span class="sc-sub">Toggle art, mana glyphs, size &amp; DFC fold live</span>
+          </span>
+          <span class="sc-arrow">→</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2>Why This Beats Both Prior Takes</h2>
+      <ul class="notes-list">
+        <li><strong>No dark-fantasy clutter, no sterile stub:</strong> Achromatic thermal-paper &amp; slate surfaces keep WUBRG pips and Scryfall card art as the only color, while giving every tap tactile weight.</li>
+        <li><strong>Fast tabletop ergonomics:</strong> Quick-jump mana ruler (`0–16`) alongside `− / +` keys, inline Custom types &amp; WUBRG pips, and one-tap Print / Screen-only switch.</li>
+        <li><strong>Complete spec fidelity:</strong> Restores the roll reel, ungated manual reveal, original IP-clean card back, Rulings &amp; Scryfall QR, and live 1-bit thermal slip preview.</li>
+        <li><strong>100% SwiftUI-native:</strong> Built from standard SF Pro typography, hairline materials, `Layout`, and Core Graphics — zero fragile custom rendering hacks.</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- RIGHT: Interactive iPhone 16 Pro Prototype -->
+  <div class="device-col">
+    <div class="iphone-bezel">
+      <div class="phone-screen" id="phoneScreen">
+        <div class="toast" id="toast"></div>
+
+        <!-- iOS Status Bar -->
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="dynamic-island"></div>
+          <div class="status-icons">
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.7"/><rect x="4" y="5" width="2.5" height="6" rx="0.7"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.7"/><rect x="12" y="0" width="2.5" height="11" rx="0.7"/></svg>
+            <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.6" y="0.6" width="18.2" height="9.8" rx="2.4" stroke="currentColor" stroke-width="1.2"/><rect x="2.2" y="2.2" width="14.5" height="6.6" rx="1.2" fill="currentColor"/><path d="M20.2 3.8V7.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <!-- Viewport -->
+        <div class="app-viewport">
+
+          <!-- ==================== TAB 0: GENERATE ==================== -->
+          <section class="tab-pane active" id="tab-play">
+            <div class="play-header">
+              <div class="header-brand">
+                <div class="cat-badge">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                    <path d="M4.5 9L6.8 4L10 7.2H14L17.2 4L19.5 9V16C19.5 17.6 18.2 19 16.5 19H7.5C5.8 19 4.5 17.6 4.5 16V9Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="9.2" cy="11.8" r="1.2" fill="currentColor"/>
+                    <circle cx="14.8" cy="11.8" r="1.2" fill="currentColor"/>
+                    <path d="M8.5 19V22L10.3 20.8L12 22L13.7 20.8L15.5 22V19" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="brand-name">Meowmir</span>
+              </div>
+              <div class="header-actions">
+                <button class="icon-pill-btn" title="How to play" onclick="openSheet('rules')">?</button>
+                <button class="printer-chip" id="printerChip" onclick="openSheet('printer')">
+                  <span class="led-dot connected" id="printerLed"></span>
+                  <span id="printerChipText">MX06</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="play-body mode-classic" id="playBody">
+              <!-- Mode Switcher -->
+              <div class="mode-row">
+                <div class="segmented">
+                  <button class="seg-btn active" id="segClassic" onclick="setMode('classic')">Classic</button>
+                  <button class="seg-btn" id="segCustom" onclick="setMode('custom')">Custom</button>
+                </div>
+                <button class="rules-gear-btn hidden" id="customRulesBtn" onclick="openSheet('customRules')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.5" fill="var(--bg-elevated)"/><circle cx="15" cy="17" r="2.5" fill="var(--bg-elevated)"/></svg>
+                  Rules
+                  <span class="badge-count" id="rulesBadge" style="display:none">1</span>
+                </button>
+              </div>
+
+              <!-- Hero Mana Value Instrument -->
+              <div class="mv-instrument">
+                <div class="mv-top">
+                  <span class="mv-label">Mana Value {X}</span>
+                  <span class="odds-pill" id="oddsPill">3,735 creatures · 1 in 3,735</span>
+                </div>
+
+                <div class="mv-stepper-row">
+                  <button class="hw-step-btn" id="stepMinus" onclick="stepMV(-1)" aria-label="Decrease mana value">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </button>
+                  <div class="mana-medallion">
+                    <span class="mana-number" id="mvNumber">4</span>
+                  </div>
+                  <button class="hw-step-btn" id="stepPlus" onclick="stepMV(1)" aria-label="Increase mana value">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </button>
+                </div>
+
+                <!-- Quick Jump Mana Ruler -->
+                <div class="mana-ruler" id="manaRuler"></div>
+
+                <div class="mv-sub-bar" id="mvSubBar">
+                  <span>Discard a card, pay {4}</span>
+                  <span id="mvSubRight">Creatures only</span>
+                </div>
+              </div>
+
+              <!-- Classic Context Strip -->
+              <div class="classic-strip" id="classicStrip">
+                <div class="classic-strip-left">
+                  <span class="classic-strip-title">Momir Basic · Raw Pool</span>
+                  <span class="classic-strip-sub">Uniform 1-per-oracle · No auto-bans</span>
+                </div>
+                <button class="last-pull-mini" id="lastPullShortcut" onclick="openLastPull()">Last: Siege Rhino</button>
+              </div>
+
+              <!-- Custom Inline Filters Tray -->
+              <div class="custom-tray" id="customTray">
+                <div class="tray-label-row">
+                  <span>Card Types</span>
+                  <span id="typeStatusLabel" style="color: var(--accent)">All nonland</span>
+                </div>
+                <div class="type-strip" id="typeStrip"></div>
+
+                <div class="tray-label-row" style="margin-top:2px;">
+                  <span>Mana Pool (Subset)</span>
+                  <span class="pip-summary" id="colorSummary">Any color</span>
+                </div>
+                <div class="pip-row">
+                  <div class="pip-group" id="pipGroup"></div>
+                </div>
+              </div>
+
+              <!-- Bottom Action Dock -->
+              <div class="action-dock">
+                <div class="print-intent-bar visible" id="printIntentBar">
+                  <div class="print-intent-left">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    <span id="printIntentLabel">Auto-print thermal slip</span>
+                  </div>
+                  <div class="ios-switch on" id="printIntentSwitch" onclick="togglePrintIntent()"></div>
+                </div>
+
+                <button class="generate-cta" id="generateBtn" onclick="triggerGenerate()">
+                  <span id="generateBtnText">Generate &amp; Print</span>
+                  <span class="cta-cost-pill" id="generateCostPill">{4} · Creature</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== TAB 1: SEARCH ==================== -->
+          <section class="tab-pane" id="tab-search">
+            <div class="screen-header">
+              <h2>Search</h2>
+              <span style="font-size:12px; color:var(--ink-2); font-weight:600;">35,951 cards</span>
+            </div>
+            <div class="search-wrap">
+              <div class="search-input-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink-3)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+                <input type="text" id="searchInput" placeholder="Find any card, token, or emblem…" oninput="renderSearch()" />
+              </div>
+              <div class="type-strip" id="searchFilters">
+                <button class="type-chip active" onclick="setSearchFilter('all', this)">All</button>
+                <button class="type-chip" onclick="setSearchFilter('token', this)">Tokens &amp; Emblems</button>
+                <button class="type-chip" onclick="setSearchFilter('creature', this)">Creatures</button>
+                <button class="type-chip" onclick="setSearchFilter('dfc', this)">Double-Faced</button>
+                <button class="type-chip" onclick="setSearchFilter('land', this)">Lands</button>
+              </div>
+            </div>
+            <div class="card-list" id="searchResults"></div>
+          </section>
+
+          <!-- ==================== TAB 2: HISTORY ==================== -->
+          <section class="tab-pane" id="tab-history">
+            <div class="screen-header">
+              <h2>History</h2>
+              <button class="text-action-btn" onclick="clearHistory()">New Game</button>
+            </div>
+            <div class="history-summary-bar">
+              <span>Current session · <strong id="historyCountText">4 cards</strong></span>
+              <span>Tap to inspect or reprint</span>
+            </div>
+            <div class="card-list" id="historyList"></div>
+          </section>
+
+          <!-- ==================== TAB 3: SETTINGS ==================== -->
+          <section class="tab-pane" id="tab-settings">
+            <div class="screen-header">
+              <h2>Settings</h2>
+            </div>
+            <div class="settings-scroll">
+              <div>
+                <div class="settings-section-title">Printer</div>
+                <div class="settings-group">
+                  <div class="settings-row" style="cursor:pointer" onclick="openSheet('printer')">
+                    <div class="settings-row-text">
+                      <span class="settings-row-title" id="settingsPrinterTitle">MX06 Connected</span>
+                      <span class="settings-row-sub">57mm thermal · 384px @ 203 DPI</span>
+                    </div>
+                    <span style="color:var(--ink-3); font-weight:700;">›</span>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-row-text">
+                      <span class="settings-row-title">Auto-print instants &amp; sorceries</span>
+                      <span class="settings-row-sub">Off by default — manual print always available</span>
+                    </div>
+                    <div class="ios-switch" id="swInstants" onclick="this.classList.toggle('on')"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="settings-section-title">Print Layout (Live Preview)</div>
+                <div class="settings-group">
+                  <!-- LIVE MINI THERMAL SLIP PREVIEW -->
+                  <div class="receipt-stage-box">
+                    <div class="thermal-slip" id="settingsReceiptPreview"></div>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-row-text">
+                      <span class="settings-row-title">Card art (Atkinson dither)</span>
+                      <span class="settings-row-sub">Turn off for fastest text-only slips</span>
+                    </div>
+                    <div class="ios-switch on" id="swArt" onclick="togglePrintOpt('art', this)"></div>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-row-text">
+                      <span class="settings-row-title">Mana cost</span>
+                    </div>
+                    <div class="mini-seg">
+                      <button class="active" id="optManaSymbols" onclick="setPrintOpt('mana', 'symbols')">Symbols</button>
+                      <button id="optManaText" onclick="setPrintOpt('mana', 'text')">Text</button>
+                    </div>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-row-text">
+                      <span class="settings-row-title">Text size</span>
+                    </div>
+                    <div class="mini-seg">
+                      <button id="optSzS" onclick="setPrintOpt('size', 's')">S</button>
+                      <button class="active" id="optSzM" onclick="setPrintOpt('size', 'm')">M</button>
+                      <button id="optSzL" onclick="setPrintOpt('size', 'l')">L</button>
+                    </div>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-row-text">
+                      <span class="settings-row-title">Strip reminder text</span>
+                      <span class="settings-row-sub">Drop parenthetical italics to save paper</span>
+                    </div>
+                    <div class="ios-switch on" id="swStrip" onclick="togglePrintOpt('strip', this)"></div>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-row-text">
+                      <span class="settings-row-title">Fold double-faced cards</span>
+                      <span class="settings-row-sub">Print both faces head-to-head with fold line</span>
+                    </div>
+                    <div class="ios-switch on" id="swFold" onclick="togglePrintOpt('fold', this)"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="settings-section-title">Card Data &amp; Fairness</div>
+                <div class="settings-group">
+                  <div class="settings-row">
+                    <div class="settings-row-text">
+                      <span class="settings-row-title">Provably fair RNG</span>
+                      <span class="settings-row-sub">Commit-and-reveal seed for table trust</span>
+                    </div>
+                    <div class="ios-switch" onclick="this.classList.toggle('on')"></div>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-row-text">
+                      <span class="settings-row-title">Scryfall Oracle DB · v14</span>
+                      <span class="settings-row-sub" style="color:var(--amber); font-weight:600;">New set available · 35,951 cards</span>
+                    </div>
+                    <button class="last-pull-mini" onclick="showToast('Downloading Scryfall oracle export…')">Refresh</button>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="settings-section-title">About &amp; Hardware</div>
+                <div class="settings-group">
+                  <div class="settings-row" style="cursor:pointer" onclick="openSheet('rules')">
+                    <span class="settings-row-title">How to play Momir</span>
+                    <span style="color:var(--ink-3); font-weight:700;">›</span>
+                  </div>
+                  <div class="settings-row" style="cursor:pointer" onclick="showToast('Compatible MX06 printers & 57mm rolls')">
+                    <span class="settings-row-title">Printers &amp; paper</span>
+                    <span style="color:var(--ink-3); font-weight:700;">›</span>
+                  </div>
+                  <div class="settings-row" style="cursor:pointer" onclick="showToast('Powered by Scryfall · Mana font (OFL)')">
+                    <span class="settings-row-title">Credits &amp; personal-use disclosure</span>
+                    <span style="color:var(--ink-3); font-weight:700;">›</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div><!-- /app-viewport -->
+
+        <!-- Native iOS Tab Bar -->
+        <nav class="tab-bar">
+          <button class="tab-btn active" data-tab="play" onclick="switchTab('play')">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="17" rx="2.5"/><path d="M17 7h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9"/><circle cx="10" cy="12.5" r="2.2"/></svg>
+            Generate
+          </button>
+          <button class="tab-btn" data-tab="search" onclick="switchTab('search')">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.65" y1="16.65" x2="21" y2="21"/></svg>
+            Search
+          </button>
+          <button class="tab-btn" data-tab="history" onclick="switchTab('history')">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            History
+          </button>
+          <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">
+            <span class="tab-badge-dot"></span>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+            Settings
+          </button>
+        </nav>
+
+        <!-- ==================== CARD STAGE OVERLAY ==================== -->
+        <div class="stage-overlay" id="cardStage">
+          <div class="stage-top">
+            <div class="stage-badges" id="stageBadges"></div>
+            <button class="stage-close" onclick="closeStage()" aria-label="Close">✕</button>
+          </div>
+
+          <div class="stage-center">
+            <div class="thermal-feed-pill" id="thermalFeedPill">
+              <span class="led-dot connected"></span>
+              <span id="thermalFeedLabel">Printing on MX06…</span>
+              <div class="feed-bar-track"><div class="feed-bar-fill" id="thermalFeedFill"></div></div>
+            </div>
+
+            <!-- 3D Flip Card -->
+            <div class="card-3d-scene" id="cardScene" onclick="handleCardTap()">
+              <div class="roll-reel-overlay" id="rollReel">
+                <div class="reel-track" id="reelTrack"></div>
+              </div>
+              <div class="card-3d-inner" id="cardInner">
+                <div class="card-face card-face-back" id="cardBackSlot"></div>
+                <div class="card-face card-face-front" id="cardFrontSlot"></div>
+              </div>
+            </div>
+
+            <!-- Thermal Slip Preview Swap -->
+            <div class="stage-slip-view" id="stageSlipView">
+              <div class="thermal-slip" id="stageSlipContent"></div>
+            </div>
+
+            <div class="stage-caption" id="stageCaption">Tap card to reveal</div>
+          </div>
+
+          <div class="stage-dock" id="stageDock">
+            <button class="dock-btn" id="dockFlipBtn" onclick="flipCard()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              Flip
+            </button>
+            <button class="dock-btn" id="dockSlipBtn" onclick="toggleStageSlip()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2-3-2z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              Slip
+            </button>
+            <button class="dock-btn primary" id="dockPrintBtn" onclick="manualPrintCurrent()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              Print
+            </button>
+            <button class="dock-btn" onclick="openSheet('rulings')">Rulings</button>
+            <button class="dock-btn" onclick="openSheet('qr')" aria-label="Scryfall QR">QR</button>
+          </div>
+        </div>
+
+        <!-- ==================== IN-PHONE MODAL SHEET ==================== -->
+        <div class="sheet-backdrop" id="sheetBackdrop" onclick="if(event.target===this) closeSheet()">
+          <div class="ios-sheet">
+            <div class="sheet-header">
+              <h3 id="sheetTitle">Sheet</h3>
+              <button class="sheet-done" onclick="closeSheet()">Done</button>
+            </div>
+            <div class="sheet-body" id="sheetBody"></div>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div><!-- /phone-screen -->
+    </div><!-- /iphone-bezel -->
+  </div>
+</div>
+
+<script>
+// Authentic MV creature counts from app/Resources/cards.sqlite (35,951-card DB)
+const CLASSIC_COUNTS = {
+  0: 3, 1: 1178, 2: 3430, 3: 4309, 4: 3735, 5: 2432, 6: 1280,
+  7: 589, 8: 190, 9: 61, 10: 34, 11: 10, 12: 11, 13: 1, 14: 0, 15: 4, 16: 1
+};
+
+const CARDS = [
+  {
+    id: 'ornithopter', name: 'Ornithopter', mv: 0, cost: '{0}', colors: [],
+    type: 'Artifact Creature — Thopter', types: ['artifact', 'creature'], pt: '0/2', layout: 'normal', annotation: 'token',
+    oracle: 'Flying',
+    reminder: 'Flying (This creature can\'t be blocked except by creatures with flying or reach.)',
+    img: 'https://cards.scryfall.io/normal/front/3/0/305078a5-ac18-4721-bba2-3434eba5b1cf.jpg?1783918410',
+    art: 'https://cards.scryfall.io/art_crop/front/3/0/305078a5-ac18-4721-bba2-3434eba5b1cf.jpg?1783918410',
+    rulings: ['Costs {0}, so it is eligible in the 0-MV bucket. You still discard a card to activate Momir at X = 0.']
+  },
+  {
+    id: 'llanowar', name: 'Llanowar Elves', mv: 1, cost: '{G}', colors: ['G'],
+    type: 'Creature — Elf Druid', types: ['creature'], pt: '1/1', layout: 'normal', annotation: 'token',
+    oracle: '{T}: Add {G}.', reminder: '{T}: Add {G}.',
+    img: 'https://cards.scryfall.io/normal/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.jpg?1783909057',
+    art: 'https://cards.scryfall.io/art_crop/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.jpg?1783909057',
+    rulings: ['Because Llanowar Elves enters as a token copy without haste, it cannot tap for {G} on the turn it is created.']
+  },
+  {
+    id: 'bolt', name: 'Lightning Bolt', mv: 1, cost: '{R}', colors: ['R'],
+    type: 'Instant', types: ['instant'], pt: '', layout: 'normal', annotation: 'cast',
+    oracle: 'Lightning Bolt deals 3 damage to any target.',
+    reminder: 'Lightning Bolt deals 3 damage to any target.',
+    img: 'https://cards.scryfall.io/normal/front/7/6/7673784e-db4b-43a1-8d55-1bb9fc1e284f.jpg?1783903008',
+    art: 'https://cards.scryfall.io/art_crop/front/7/6/7673784e-db4b-43a1-8d55-1bb9fc1e284f.jpg?1783903008',
+    rulings: ['House rule (Custom): Instants and sorceries cannot be tokens — cast a copy immediately without paying its mana cost.']
+  },
+  {
+    id: 'tarmogoyf', name: 'Tarmogoyf', mv: 2, cost: '{1}{G}', colors: ['G'],
+    type: 'Creature — Lhurgoyf', types: ['creature'], pt: '*/1+*', layout: 'normal', annotation: 'token',
+    oracle: 'Tarmogoyf\'s power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.',
+    reminder: 'Tarmogoyf\'s power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1. (Artifact, battle, creature, enchantment, instant, kindred, land, planeswalker, and sorcery are card types.)',
+    img: 'https://cards.scryfall.io/normal/front/6/9/69daba76-96e8-4bcc-ab79-2f00189ad8fb.jpg?1783927768',
+    art: 'https://cards.scryfall.io/art_crop/front/6/9/69daba76-96e8-4bcc-ab79-2f00189ad8fb.jpg?1783927768',
+    rulings: ['In Momir Basic, discarded basic lands put the Land type in graveyards — making Tarmogoyf a 1/2 right away.']
+  },
+  {
+    id: 'mantis', name: 'Mantis Rider', mv: 3, cost: '{U}{R}{W}', colors: ['U', 'R', 'W'],
+    type: 'Creature — Human Monk', types: ['creature'], pt: '3/3', layout: 'normal', annotation: 'token',
+    oracle: 'Flying, vigilance, haste',
+    reminder: 'Flying, vigilance, haste (This creature can attack and {T} as soon as it comes under your control.)',
+    img: 'https://cards.scryfall.io/normal/front/8/2/82d5ce46-7118-4ede-ba1d-c387e7ce16e7.jpg?1783939056',
+    art: 'https://cards.scryfall.io/art_crop/front/8/2/82d5ce46-7118-4ede-ba1d-c387e7ce16e7.jpg?1783939056',
+    rulings: ['Vigilance and haste make Mantis Rider an immediate 3/3 aerial attacker on turn 3.']
+  },
+  {
+    id: 'rhino', name: 'Siege Rhino', mv: 4, cost: '{1}{W}{B}{G}', colors: ['W', 'B', 'G'],
+    type: 'Creature — Rhino', types: ['creature'], pt: '4/5', layout: 'normal', annotation: 'token',
+    oracle: 'Trample\nWhen Siege Rhino enters, each opponent loses 3 life and you gain 3 life.',
+    reminder: 'Trample (This creature can deal excess combat damage to the player or planeswalker it\'s attacking.)\nWhen Siege Rhino enters, each opponent loses 3 life and you gain 3 life.',
+    img: 'https://cards.scryfall.io/normal/front/9/0/9011126a-20bd-4c86-a63b-1691f79ac247.jpg?1783939053',
+    art: 'https://cards.scryfall.io/art_crop/front/9/0/9011126a-20bd-4c86-a63b-1691f79ac247.jpg?1783939053',
+    rulings: ['Enters-the-battlefield triggers fire normally for Momir token copies — your opponent loses 3 and you gain 3.']
+  },
+  {
+    id: 'huntmaster', name: 'Huntmaster of the Fells', backName: 'Ravager of the Fells', mv: 4, cost: '{2}{R}{G}', colors: ['R', 'G'],
+    type: 'Creature — Human Werewolf', backType: 'Creature — Werewolf', types: ['creature'], pt: '2/2', backPt: '4/4', layout: 'transform', annotation: 'token',
+    oracle: 'Whenever this creature enters or transforms into Huntmaster of the Fells, create a 2/2 green Wolf creature token and you gain 2 life.\nAt the beginning of each upkeep, if no spells were cast last turn, transform Huntmaster of the Fells.',
+    reminder: 'Whenever this creature enters or transforms into Huntmaster of the Fells, create a 2/2 green Wolf creature token and you gain 2 life.\nAt the beginning of each upkeep, if no spells were cast last turn, transform Huntmaster of the Fells.',
+    backOracle: 'Trample\nWhenever this creature transforms into Ravager of the Fells, it deals 2 damage to target opponent or planeswalker and 2 damage to up to one target creature that player controls.',
+    img: 'https://cards.scryfall.io/normal/front/b/3/b3819a11-2f3e-4304-a1b0-6abf893c89c5.jpg?1783908083',
+    backImg: 'https://cards.scryfall.io/normal/back/b/3/b3819a11-2f3e-4304-a1b0-6abf893c89c5.jpg?1783908083',
+    art: 'https://cards.scryfall.io/art_crop/front/b/3/b3819a11-2f3e-4304-a1b0-6abf893c89c5.jpg?1783908083',
+    backArt: 'https://cards.scryfall.io/art_crop/back/b/3/b3819a11-2f3e-4304-a1b0-6abf893c89c5.jpg?1783908083',
+    rulings: [
+      'Since 2023 rules update, token copies of transforming double-faced cards CAN transform on the battlefield!',
+      'Fold mode prints both faces head-to-head on one thermal slip so you can fold and physically flip it.'
+    ]
+  },
+  {
+    id: 'depths', name: 'Dark Depths', mv: 4, cost: '', colors: [],
+    type: 'Legendary Snow Land', types: ['land'], pt: '', layout: 'normal', annotation: 'token',
+    oracle: 'Dark Depths enters with ten ice counters on it.\n{3}: Remove an ice counter from Dark Depths.\nWhen Dark Depths has no ice counters on it, sacrifice it. If you do, create Marit Lage, a legendary 20/20 black Avatar creature token with flying and indestructible.',
+    reminder: 'Dark Depths enters with ten ice counters on it.\n{3}: Remove an ice counter from Dark Depths.\nWhen Dark Depths has no ice counters on it, sacrifice it. If you do, create Marit Lage, a legendary 20/20 black Avatar creature token with flying and indestructible.',
+    img: 'https://cards.scryfall.io/normal/front/3/a/3a8b11ad-d077-40b6-988c-0462e118fe3d.jpg?1783918406',
+    art: 'https://cards.scryfall.io/art_crop/front/3/a/3a8b11ad-d077-40b6-988c-0462e118fe3d.jpg?1783918406',
+    rulings: ['Nonbasic lands are only offered when X equals the configured Land Cost (default 4) in Custom mode.']
+  },
+  {
+    id: 'baneslayer', name: 'Baneslayer Angel', mv: 5, cost: '{3}{W}{W}', colors: ['W'],
+    type: 'Creature — Angel', types: ['creature'], pt: '5/5', layout: 'normal', annotation: 'token',
+    oracle: 'Flying, first strike, lifelink, protection from Demons and from Dragons',
+    reminder: 'Flying, first strike, lifelink, protection from Demons and from Dragons',
+    img: 'https://cards.scryfall.io/normal/front/4/b/4bd3014b-94bb-4a9f-92cf-239a2dcc7e97.jpg?1783930746',
+    art: 'https://cards.scryfall.io/art_crop/front/4/b/4bd3014b-94bb-4a9f-92cf-239a2dcc7e97.jpg?1783930746',
+    rulings: ['Classic 5-drop Momir bomb — lifelink swings races immediately.']
+  },
+  {
+    id: 'primeval', name: 'Primeval Titan', mv: 6, cost: '{4}{G}{G}', colors: ['G'],
+    type: 'Creature — Giant', types: ['creature'], pt: '6/6', layout: 'normal', annotation: 'token',
+    oracle: 'Trample\nWhenever Primeval Titan enters or attacks, you may search your library for up to two land cards, put them onto the battlefield tapped, then shuffle.',
+    reminder: 'Trample\nWhenever Primeval Titan enters or attacks, you may search your library for up to two land cards, put them onto the battlefield tapped, then shuffle.',
+    img: 'https://cards.scryfall.io/normal/front/6/d/6d5537da-112e-4679-a113-b5d7ce32a66b.jpg?1783935516',
+    art: 'https://cards.scryfall.io/art_crop/front/6/d/6d5537da-112e-4679-a113-b5d7ce32a66b.jpg?1783935516',
+    rulings: ['Accelerates you from 6 to 8 mana immediately — straight into the iconic 8-drop Momir tier!']
+  },
+  {
+    id: 'griselbrand', name: 'Griselbrand', mv: 8, cost: '{4}{B}{B}{B}{B}', colors: ['B'],
+    type: 'Legendary Creature — Demon', types: ['creature'], pt: '7/7', layout: 'normal', annotation: 'token',
+    oracle: 'Flying, lifelink\nPay 7 life: Draw seven cards.',
+    reminder: 'Flying, lifelink\nPay 7 life: Draw seven cards.',
+    img: 'https://cards.scryfall.io/normal/front/4/0/4069e510-f3f3-4668-9f13-3546fa9bc7c3.jpg?1783908139',
+    art: 'https://cards.scryfall.io/art_crop/front/4/0/4069e510-f3f3-4668-9f13-3546fa9bc7c3.jpg?1783908139',
+    rulings: ['Raw-pool philosophy: Griselbrand is never auto-banned unless added to your Custom banlist.']
+  },
+  {
+    id: 'emrakul', name: 'Emrakul, the Aeons Torn', mv: 15, cost: '{15}', colors: [],
+    type: 'Legendary Creature — Eldrazi', types: ['creature'], pt: '15/15', layout: 'normal', annotation: 'token',
+    oracle: 'Flying, protection from spells that are one or more colors, annihilator 6',
+    reminder: 'When you cast this spell, take an extra turn after this one.\nFlying, protection from spells that are one or more colors, annihilator 6 (Whenever this creature attacks, defending player sacrifices six permanents.)',
+    img: 'https://cards.scryfall.io/normal/front/2/4/249db4d4-2542-47ee-a216-e13ffbc2319c.jpg?1783921940',
+    art: 'https://cards.scryfall.io/art_crop/front/2/4/249db4d4-2542-47ee-a216-e13ffbc2319c.jpg?1783921940',
+    rulings: ['Because Momir creates a token copy (not cast), the extra-turn cast trigger does NOT fire. Annihilator 6 still triggers on attack!']
+  },
+  {
+    id: 'construct_tok', name: 'Construct', mv: 0, cost: '', colors: [],
+    type: 'Token Artifact Creature — Construct', types: ['token', 'creature'], pt: '*/*', layout: 'token', annotation: 'token',
+    oracle: 'This creature gets +1/+1 for each artifact you control.',
+    reminder: 'This creature gets +1/+1 for each artifact you control.',
+    img: 'https://cards.scryfall.io/normal/front/6/2/623a08d1-f5ff-48b7-bdb6-54b8d7a4b931.jpg?1783937240',
+    art: 'https://cards.scryfall.io/art_crop/front/6/2/623a08d1-f5ff-48b7-bdb6-54b8d7a4b931.jpg?1783937240',
+    rulings: ['Tokens are excluded from random Momir rolls (rng_eligible = 0) but always searchable and printable via Search & Print.']
+  }
+];
+
+const MANA_SVGS = {
+  W: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4.2"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2.5" x2="12" y2="5.2"/><line x1="12" y1="18.8" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5.2" y2="12"/><line x1="18.8" y1="12" x2="21.5" y2="12"/><line x1="5.3" y1="5.3" x2="7.2" y2="7.2"/><line x1="16.8" y1="16.8" x2="18.7" y2="18.7"/><line x1="18.7" y1="5.3" x2="16.8" y2="7.2"/><line x1="7.2" y1="16.8" x2="5.3" y2="18.7"/></g></svg>',
+  U: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5C12 2.5 5.5 10.2 5.5 14.8C5.5 18.4 8.4 21.3 12 21.3C15.6 21.3 18.5 18.4 18.5 14.8C18.5 10.2 12 2.5 12 2.5Z"/></svg>',
+  B: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2C7.8 3.2 4.8 6.3 4.8 10.3C4.8 12.8 6 14.8 7.8 16V18.5C7.8 19.3 8.5 20 9.3 20H14.7C15.5 20 16.2 19.3 16.2 18.5V16C18 14.8 19.2 12.8 19.2 10.3C19.2 6.3 16.2 3.2 12 3.2ZM9.2 12.2C8.3 12.2 7.6 11.5 7.6 10.6C7.6 9.7 8.3 9 9.2 9C10.1 9 10.8 9.7 10.8 10.6C10.8 11.5 10.1 12.2 9.2 12.2ZM14.8 12.2C13.9 12.2 13.2 11.5 13.2 10.6C13.2 9.7 13.9 9 14.8 9C15.7 9 16.4 9.7 16.4 10.6C16.4 11.5 15.7 12.2 14.8 12.2Z"/></svg>',
+  R: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 2.4C13.1 6.2 10.2 8.1 9.5 10.6C8.8 9.6 8.6 8.3 8.8 7.2C6.5 9.1 5.3 12 5.3 14.6C5.3 18.5 8.3 21.5 12.1 21.5C15.9 21.5 18.8 18.5 18.8 14.5C18.8 10.4 16.2 5.6 12.8 2.4Z"/></svg>',
+  G: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L6.2 11.2H9.2L5.5 16.8H10.6V21H13.4V16.8H18.5L14.8 11.2H17.8L12 3Z"/></svg>',
+  C: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L19 12L12 21L5 12L12 3ZM12 7.5L8.5 12L12 16.5L15.5 12L12 7.5Z"/></svg>'
+};
+
+const ALL_TYPES = ['all', 'creature', 'instant', 'sorcery', 'artifact', 'enchantment', 'planeswalker', 'battle'];
+
+let state = {
+  appearance: 'light',
+  printerConnected: true,
+  printIntent: true,
+  mode: 'classic',
+  mv: 4,
+  landCost: 4,
+  landEnabled: true,
+  selectedTypes: new Set(['all']),
+  landSelected: false,
+  colors: new Set(['W', 'U', 'B', 'R', 'G', 'C']),
+  format: 'All cards',
+  noRepeats: false,
+  searchFilter: 'all',
+  printOpts: { art: true, mana: 'symbols', size: 'm', strip: true, fold: true },
+  history: [
+    { card: CARDS.find(c => c.id === 'rhino'), mv: 4, time: 'Just now' },
+    { card: CARDS.find(c => c.id === 'mantis'), mv: 3, time: '3m ago' },
+    { card: CARDS.find(c => c.id === 'tarmogoyf'), mv: 2, time: '6m ago' },
+    { card: CARDS.find(c => c.id === 'llanowar'), mv: 1, time: '9m ago' }
+  ],
+  stage: {
+    open: false,
+    phase: 'faceDown', // rolling | faceDown | revealed
+    card: null,
+    showingBackFace: false,
+    showingSlip: false,
+    printTimer: null
+  }
+};
+
+function cardBackMarkup() {
+  return `
+    <div class="meowmir-card-back">
+      <div class="card-back-frame">
+        <div class="card-back-emblem">
+          <div class="card-back-ring">
+            <svg width="48" height="48" viewBox="0 0 36 36" fill="none">
+              <path d="M7 13L10 6L15 10.5H21L26 6L29 13V23C29 25.2 27.2 27 25 27H11C8.8 27 7 25.2 7 23V13Z" stroke="#B6BFFF" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="13.5" cy="16.5" r="1.5" fill="#B6BFFF"/>
+              <circle cx="22.5" cy="16.5" r="1.5" fill="#B6BFFF"/>
+              <path d="M16 19.5C16.8 20.3 17.6 20.3 18 19.5C18.4 20.3 19.2 20.3 20 19.5" stroke="#B6BFFF" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M12.5 27V31.5L14.3 30.2L16.1 31.5L18 30.2L19.9 31.5L21.7 30.2L23.5 31.5V27" stroke="#B6BFFF" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="card-back-wordmark">Meowmir</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function setAppearance(theme) {
+  state.appearance = theme;
+  const el = document.getElementById('phoneScreen');
+  el.classList.toggle('dark', theme === 'dark');
+  document.getElementById('btnLight').classList.toggle('active', theme === 'light');
+  document.getElementById('btnDark').classList.toggle('active', theme === 'dark');
+}
+
+function setPrinter(on) {
+  state.printerConnected = on;
+  document.getElementById('btnPrinterOn').classList.toggle('active', on);
+  document.getElementById('btnPrinterOff').classList.toggle('active', !on);
+  renderPlay();
+  document.getElementById('settingsPrinterTitle').textContent = on ? 'MX06 Connected' : 'No printer paired';
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  document.getElementById('playBody').classList.toggle('mode-classic', mode === 'classic');
+  document.getElementById('segClassic').classList.toggle('active', mode === 'classic');
+  document.getElementById('segCustom').classList.toggle('active', mode === 'custom');
+  document.getElementById('customRulesBtn').classList.toggle('hidden', mode !== 'custom');
+  document.getElementById('customTray').classList.toggle('visible', mode === 'custom');
+  document.getElementById('classicStrip').classList.toggle('hidden', mode === 'custom');
+  renderPlay();
+}
+
+function stepMV(delta) {
+  const next = Math.max(0, Math.min(16, state.mv + delta));
+  if (next === state.mv) return;
+  state.mv = next;
+  const num = document.getElementById('mvNumber');
+  num.classList.add('bump');
+  setTimeout(() => num.classList.remove('bump'), 150);
+  renderPlay();
+}
+
+function selectMV(val) {
+  state.mv = val;
+  renderPlay();
+}
+
+function togglePrintIntent() {
+  state.printIntent = !state.printIntent;
+  document.getElementById('printIntentSwitch').classList.toggle('on', state.printIntent);
+  renderPlay();
+}
+
+function computeEligibleCount() {
+  if (state.mode === 'classic') return CLASSIC_COUNTS[state.mv] ?? 0;
+  if (state.landSelected && state.mv === state.landCost && state.selectedTypes.size === 0) return 968;
+  let base = (CLASSIC_COUNTS[state.mv] ?? 0);
+  if (state.selectedTypes.has('all')) {
+    base = Math.round(base * 1.95) + (state.mv === 0 ? 48 : 0);
+  } else if (state.selectedTypes.size > 0) {
+    let mult = 0;
+    if (state.selectedTypes.has('creature')) mult += 1.0;
+    if (state.selectedTypes.has('instant')) mult += 0.34;
+    if (state.selectedTypes.has('sorcery')) mult += 0.28;
+    if (state.selectedTypes.has('artifact')) mult += 0.22;
+    if (state.selectedTypes.has('enchantment')) mult += 0.20;
+    if (state.selectedTypes.has('planeswalker')) mult += state.mv >= 3 && state.mv <= 7 ? 0.06 : 0;
+    if (state.selectedTypes.has('battle')) mult += state.mv >= 2 && state.mv <= 6 ? 0.02 : 0;
+    base = Math.round(base * mult);
+  }
+  const colorFactor = state.colors.size === 6 ? 1 : Math.max(0.06, (state.colors.size / 6) * 0.72);
+  let total = Math.round(base * colorFactor);
+  if (state.landSelected && state.mv === state.landCost) total += 968;
+  return total;
+}
+
+function renderPlay() {
+  const count = computeEligibleCount();
+  const isLandReady = state.mode === 'custom' && state.landEnabled && state.mv === state.landCost;
+
+  // Printer chip
+  const led = document.getElementById('printerLed');
+  led.classList.toggle('connected', state.printerConnected);
+  document.getElementById('printerChipText').textContent = state.printerConnected ? 'MX06' : 'Screen only';
+
+  // MV readout
+  document.getElementById('mvNumber').textContent = state.mv;
+  document.getElementById('stepMinus').disabled = state.mv <= 0;
+  document.getElementById('stepPlus').disabled = state.mv >= 16;
+
+  // Odds pill
+  const odds = document.getElementById('oddsPill');
+  const noun = state.mode === 'classic' ? 'creatures' : (state.landSelected && state.selectedTypes.size === 0 ? 'nonbasic lands' : 'cards');
+  if (count === 0) {
+    odds.className = 'odds-pill empty';
+    odds.textContent = '0 cards match · Empty bucket';
+  } else {
+    odds.className = 'odds-pill';
+    odds.textContent = `${count.toLocaleString()} ${noun} · 1 in ${count.toLocaleString()}`;
+  }
+
+  // Sub-bar
+  const subBar = document.getElementById('mvSubBar');
+  subBar.children[0].textContent = `Discard a card, pay {${state.mv}}`;
+  if (isLandReady) {
+    subBar.children[1].innerHTML = `<span class="land-unlock-tag">● Nonbasic Land available</span>`;
+  } else if (state.mode === 'custom') {
+    subBar.children[1].textContent = state.landEnabled ? `Lands at X = ${state.landCost}` : state.format;
+  } else {
+    subBar.children[1].textContent = 'Creatures only';
+  }
+
+  // Quick-jump ruler
+  const ruler = document.getElementById('manaRuler');
+  ruler.innerHTML = '';
+  for (let i = 0; i <= 16; i++) {
+    const b = document.createElement('button');
+    const empty = state.mode === 'classic' && CLASSIC_COUNTS[i] === 0;
+    b.className = 'ruler-tick'
+      + (i === state.mv ? ' active' : '')
+      + (state.mode === 'custom' && state.landEnabled && i === state.landCost ? ' has-land' : '')
+      + (empty ? ' zero-cards' : '');
+    b.textContent = i;
+    b.onclick = () => selectMV(i);
+    ruler.appendChild(b);
+  }
+  const activeTick = ruler.children[state.mv];
+  if (activeTick) activeTick.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
+  // Custom Types
+  const ts = document.getElementById('typeStrip');
+  ts.innerHTML = '';
+  ALL_TYPES.forEach(t => {
+    const btn = document.createElement('button');
+    const on = state.selectedTypes.has(t);
+    btn.className = 'type-chip' + (on ? ' active' : '');
+    btn.textContent = t === 'all' ? 'All' : t.charAt(0).toUpperCase() + t.slice(1);
+    btn.onclick = () => {
+      if (t === 'all') {
+        state.selectedTypes = new Set(['all']);
+        state.landSelected = false;
+      } else {
+        state.selectedTypes.delete('all');
+        if (state.selectedTypes.has(t)) state.selectedTypes.delete(t);
+        else state.selectedTypes.add(t);
+        if (state.selectedTypes.size === 0 && !state.landSelected) state.selectedTypes.add('all');
+      }
+      renderPlay();
+    };
+    ts.appendChild(btn);
+  });
+
+  if (state.landEnabled) {
+    const lb = document.createElement('button');
+    const unlocked = state.mv === state.landCost;
+    lb.className = 'type-chip land-chip' + (state.landSelected && unlocked ? ' active' : '') + (!unlocked ? ' locked' : '');
+    lb.textContent = unlocked ? '✦ Land' : `Land (X=${state.landCost})`;
+    lb.onclick = () => {
+      if (!unlocked) {
+        state.mv = state.landCost;
+        state.selectedTypes.clear();
+        state.landSelected = true;
+        showToast(`Jumped to X = ${state.landCost} for Nonbasic Lands`);
+      } else {
+        state.landSelected = !state.landSelected;
+        if (state.landSelected) state.selectedTypes.delete('all');
+        else if (state.selectedTypes.size === 0) state.selectedTypes.add('all');
+      }
+      renderPlay();
+    };
+    ts.appendChild(lb);
+  }
+
+  // Type status label
+  const tLabel = document.getElementById('typeStatusLabel');
+  if (state.landSelected && state.selectedTypes.size === 0) tLabel.textContent = 'Nonbasic lands';
+  else if (state.selectedTypes.has('all')) tLabel.textContent = 'All nonland';
+  else {
+    const list = [...state.selectedTypes].map(s => s.charAt(0).toUpperCase() + s.slice(1));
+    if (state.landSelected && isLandReady) list.push('Land');
+    tLabel.textContent = list.join(', ');
+  }
+
+  // Color pips
+  const pg = document.getElementById('pipGroup');
+  pg.innerHTML = '';
+  ['W', 'U', 'B', 'R', 'G', 'C'].forEach(c => {
+    const btn = document.createElement('button');
+    const on = state.colors.has(c);
+    btn.className = `mana-pip-btn pip-${c}` + (on ? '' : ' off');
+    btn.innerHTML = MANA_SVGS[c];
+    btn.title = c;
+    btn.onclick = () => {
+      if (state.colors.has(c) && state.colors.size > 1) state.colors.delete(c);
+      else state.colors.add(c);
+      renderPlay();
+    };
+    pg.appendChild(btn);
+  });
+  document.getElementById('colorSummary').textContent =
+    state.colors.size === 6 ? 'Any color' : [...state.colors].join(' ');
+
+  // Print intent bar & Generate CTA
+  const showPrintBar = state.printerConnected;
+  document.getElementById('printIntentBar').classList.toggle('visible', showPrintBar);
+  document.getElementById('printIntentLabel').textContent = state.printIntent ? 'Auto-print thermal slip' : 'Screen only (save paper)';
+
+  const willPrint = state.printerConnected && state.printIntent;
+  const genBtn = document.getElementById('generateBtn');
+  genBtn.disabled = count === 0;
+  document.getElementById('generateBtnText').textContent = count === 0
+    ? 'No Eligible Cards'
+    : (willPrint ? 'Generate & Print' : 'Generate Card');
+
+  let targetNoun = state.mode === 'classic' ? 'Creature' : 'Card';
+  if (state.mode === 'custom' && state.landSelected && state.selectedTypes.size === 0 && isLandReady) targetNoun = 'Land';
+  else if (state.mode === 'custom' && state.selectedTypes.size === 1 && !state.selectedTypes.has('all')) {
+    const only = [...state.selectedTypes][0];
+    targetNoun = only.charAt(0).toUpperCase() + only.slice(1);
+  }
+  document.getElementById('generateCostPill').textContent = `{${state.mv}} · ${targetNoun}`;
+
+  // Last pull shortcut
+  const lp = document.getElementById('lastPullShortcut');
+  if (state.history.length > 0) {
+    lp.style.display = 'inline-block';
+    lp.textContent = `Last: ${state.history[0].card.name}`;
+  } else {
+    lp.style.display = 'none';
+  }
+}
+
+// =========================================================
+// CARD STAGE FLOW
+// =========================================================
+function pickCardForCurrentSelection() {
+  if (state.mode === 'custom' && state.landSelected && state.mv === state.landCost && state.selectedTypes.size === 0) {
+    return CARDS.find(c => c.id === 'depths');
+  }
+  if (state.mode === 'custom' && state.selectedTypes.has('instant')) {
+    return CARDS.find(c => c.id === 'bolt');
+  }
+  const exact = CARDS.filter(c => c.mv === state.mv && c.layout !== 'token' && (state.mode === 'classic' ? c.types.includes('creature') : true));
+  if (exact.length > 0) return exact[Math.floor(Math.random() * exact.length)];
+  // Fallback closest
+  return CARDS.find(c => c.id === 'huntmaster');
+}
+
+function triggerGenerate(forcedCard = null) {
+  const card = forcedCard || pickCardForCurrentSelection();
+  state.history.unshift({ card, mv: card.mv, time: 'Just now' });
+  renderHistory();
+  renderPlay();
+  openStage(card, { startRolling: true });
+}
+
+function openLastPull() {
+  if (state.history.length > 0) openStage(state.history[0].card, { startRolling: false, startRevealed: true });
+}
+
+function faceCardMarkup(card, isBackFace) {
+  const imgUrl = (card.layout === 'transform' && isBackFace) ? card.backImg : card.img;
+  const title = (card.layout === 'transform' && isBackFace) ? card.backName : card.name;
+  const typeLine = (card.layout === 'transform' && isBackFace) ? card.backType : card.type;
+  const oracle = (card.layout === 'transform' && isBackFace) ? card.backOracle : card.oracle;
+  const pt = (card.layout === 'transform' && isBackFace) ? card.backPt : card.pt;
+  return `
+    <img src="${imgUrl}" alt="${title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+    <div style="display:none; position:absolute; inset:0; padding:18px; flex-direction:column; gap:8px; background:#1B1C24; color:#F4F3EE;">
+      <div style="font-size:18px; font-weight:700;">${title}</div>
+      <div style="font-size:12px; opacity:0.7;">${isBackFace ? '' : (card.cost ? card.cost + ' · ' : '')}${typeLine}</div>
+      <div style="font-size:12.5px; line-height:1.45; margin-top:6px; white-space:pre-line;">${oracle}</div>
+      ${pt ? `<div style="margin-top:auto; align-self:flex-end; font-weight:800; font-size:16px;">${pt}</div>` : ''}
+    </div>
+  `;
+}
+
+function openStage(card, opts = {}) {
+  clearInterval(state.stage.printTimer);
+  clearTimeout(state.stage.dfcSwapTimer);
+  state.stage.open = true;
+  state.stage.card = card;
+  state.stage.showingBackFace = false;
+  state.stage.showingSlip = false;
+  state.stage.phase = opts.startRevealed ? 'revealed' : (opts.startRolling ? 'rolling' : 'faceDown');
+
+  document.getElementById('cardFrontSlot').innerHTML = faceCardMarkup(card, false);
+  // If starting straight in revealed mode on a DFC, preload back face on the reverse side immediately
+  document.getElementById('cardBackSlot').innerHTML =
+    (opts.startRevealed && card.layout === 'transform') ? faceCardMarkup(card, true) : cardBackMarkup();
+  renderThermalSlip(document.getElementById('stageSlipContent'), card);
+
+  const overlay = document.getElementById('cardStage');
+  overlay.classList.add('open');
+
+  document.getElementById('stageSlipView').classList.remove('active');
+  document.getElementById('cardScene').style.display = 'block';
+  document.getElementById('dockSlipBtn').classList.remove('active');
+
+  const reel = document.getElementById('rollReel');
+  if (state.stage.phase === 'rolling') {
+    const track = document.getElementById('reelTrack');
+    track.innerHTML = `<div class="reel-ghost-card">${cardBackMarkup()}</div><div class="reel-ghost-card center">${cardBackMarkup()}</div><div class="reel-ghost-card">${cardBackMarkup()}</div>`;
+    reel.classList.add('active');
+    setTimeout(() => {
+      if (state.stage.phase === 'rolling') {
+        state.stage.phase = 'faceDown';
+        reel.classList.remove('active');
+        updateStageUI();
+      }
+    }, 950);
+  } else {
+    reel.classList.remove('active');
+  }
+
+  // Start background print progress if connected + auto-print + freshly generated
+  const willPrint = opts.startRolling && state.printerConnected && state.printIntent && card.annotation !== 'cast';
+  const feedPill = document.getElementById('thermalFeedPill');
+  const feedFill = document.getElementById('thermalFeedFill');
+  if (willPrint) {
+    feedPill.classList.add('visible');
+    feedFill.style.width = '8%';
+    document.getElementById('thermalFeedLabel').textContent = 'Printing on MX06…';
+    let pct = 8;
+    state.stage.printTimer = setInterval(() => {
+      pct = Math.min(100, pct + 14);
+      feedFill.style.width = pct + '%';
+      if (pct >= 100) {
+        clearInterval(state.stage.printTimer);
+        document.getElementById('thermalFeedLabel').textContent = 'Slip printed · 57mm';
+        setTimeout(() => feedPill.classList.remove('visible'), 1600);
+      }
+    }, 320);
+  } else {
+    feedPill.classList.remove('visible');
+  }
+
+  updateStageUI();
+}
+
+function updateStageUI() {
+  const { phase, card, showingBackFace, showingSlip } = state.stage;
+  const inner = document.getElementById('cardInner');
+  // Front face is at rotateY(180deg) (.flipped). Back slot (card back or DFC back face) is at 0deg.
+  const showFrontSlot = phase === 'revealed' && !showingBackFace;
+  inner.classList.toggle('flipped', showFrontSlot);
+
+  // Badges
+  const badges = document.getElementById('stageBadges');
+  if (phase === 'revealed') {
+    const annLabel = card.annotation === 'cast' ? 'Cast a Copy' : 'Token Copy';
+    const dfcTag = card.layout === 'transform'
+      ? `<span class="stage-pill">${showingBackFace ? 'Back · 2/2' : 'Front · 1/2'}</span>` : '';
+    badges.innerHTML = `<span class="stage-pill ${card.annotation === 'cast' ? 'cast' : ''}">${annLabel}</span><span class="stage-pill">MV ${card.mv}</span>${dfcTag}`;
+  } else {
+    badges.innerHTML = `<span class="stage-pill">Face Down · MV ${card.mv}</span>`;
+  }
+
+  // Caption
+  const cap = document.getElementById('stageCaption');
+  if (phase === 'rolling') cap.textContent = 'Rolling… tap to skip';
+  else if (phase === 'faceDown') cap.textContent = 'Tap card to reveal';
+  else if (showingSlip) cap.textContent = '384px 1-bit thermal slip preview';
+  else if (card.layout === 'transform') cap.textContent = showingBackFace ? 'Showing back face · tap to flip front' : 'Tap card to transform · 2-sided';
+  else cap.textContent = showingBackFace ? 'Face down · tap to turn back over' : 'Tap card to flip face-down';
+
+  // Dock
+  document.getElementById('stageDock').classList.toggle('visible', phase === 'revealed');
+  document.getElementById('dockPrintBtn').style.display = state.printerConnected ? 'inline-flex' : 'none';
+}
+
+function handleCardTap() {
+  if (state.stage.phase === 'rolling') {
+    state.stage.phase = 'faceDown';
+    document.getElementById('rollReel').classList.remove('active');
+    updateStageUI();
+    return;
+  }
+  if (state.stage.phase === 'faceDown') {
+    state.stage.phase = 'revealed';
+    state.stage.showingBackFace = false;
+    updateStageUI();
+    // Once the card has finished turning face-up, swap the hidden reverse side to the DFC's back face
+    // so subsequent Flip taps rotate smoothly 180° between Front <-> Back!
+    if (state.stage.card.layout === 'transform') {
+      state.stage.dfcSwapTimer = setTimeout(() => {
+        if (state.stage.open && state.stage.phase === 'revealed') {
+          document.getElementById('cardBackSlot').innerHTML = faceCardMarkup(state.stage.card, true);
+        }
+      }, 620);
+    }
+    return;
+  }
+  flipCard();
+}
+
+function flipCard() {
+  if (state.stage.showingSlip) toggleStageSlip();
+  // Ensure DFC back slot is loaded even if user hits Flip before the reveal animation timer fires
+  if (state.stage.card.layout === 'transform') {
+    clearTimeout(state.stage.dfcSwapTimer);
+    document.getElementById('cardBackSlot').innerHTML = faceCardMarkup(state.stage.card, true);
+  }
+  state.stage.showingBackFace = !state.stage.showingBackFace;
+  updateStageUI();
+}
+
+function toggleStageSlip() {
+  state.stage.showingSlip = !state.stage.showingSlip;
+  document.getElementById('cardScene').style.display = state.stage.showingSlip ? 'none' : 'block';
+  document.getElementById('stageSlipView').classList.toggle('active', state.stage.showingSlip);
+  document.getElementById('dockSlipBtn').classList.toggle('active', state.stage.showingSlip);
+  updateStageUI();
+}
+
+function manualPrintCurrent() {
+  showToast(`Printing ${state.stage.card.name} on MX06…`);
+  const feedPill = document.getElementById('thermalFeedPill');
+  const feedFill = document.getElementById('thermalFeedFill');
+  feedPill.classList.add('visible');
+  feedFill.style.width = '15%';
+  document.getElementById('thermalFeedLabel').textContent = 'Sending 384px bitmap…';
+  clearInterval(state.stage.printTimer);
+  let pct = 15;
+  state.stage.printTimer = setInterval(() => {
+    pct = Math.min(100, pct + 22);
+    feedFill.style.width = pct + '%';
+    if (pct >= 100) {
+      clearInterval(state.stage.printTimer);
+      document.getElementById('thermalFeedLabel').textContent = 'Slip printed · 57mm';
+      setTimeout(() => feedPill.classList.remove('visible'), 1400);
+    }
+  }, 240);
+}
+
+function closeStage() {
+  clearInterval(state.stage.printTimer);
+  state.stage.open = false;
+  document.getElementById('cardStage').classList.remove('open');
+}
+
+// =========================================================
+// THERMAL RECEIPT RENDERER (Live Settings + CardStage)
+// =========================================================
+function formatSlipCost(costStr) {
+  if (!costStr) return '';
+  if (state.printOpts.mana === 'text') return costStr.replace(/[{}]/g, '');
+  const tokens = costStr.match(/\{[^}]+\}/g) || [];
+  return tokens.map(t => `<span class="slip-pip">${t.slice(1, -1)}</span>`).join('');
+}
+
+function renderThermalSlip(container, card) {
+  const o = state.printOpts;
+  const text = o.strip ? card.oracle : (card.reminder || card.oracle);
+  const foldBlock = (o.fold && card.layout === 'transform')
+    ? `<div class="slip-fold-line">✂ ── FOLD HERE (180°) ── ✂</div>
+       <div style="transform:rotate(180deg); opacity:0.88;">
+         <div class="slip-name">${card.backName}</div>
+         <div class="slip-type">${card.backType}</div>
+         <div class="slip-oracle sz-${o.size}">${card.backOracle}</div>
+         <div class="slip-pt"><span>${card.backPt}</span></div>
+       </div>`
+    : '';
+  container.innerHTML = `
+    <div class="slip-name">${card.name}</div>
+    ${card.cost ? `<div class="slip-cost">${formatSlipCost(card.cost)}</div>` : ''}
+    ${o.art ? `<div class="slip-art"><img src="${card.art}" alt="${card.name}" /></div>` : ''}
+    <div class="slip-type">${card.type}</div>
+    <div class="slip-oracle sz-${o.size}">${text}</div>
+    ${card.pt ? `<div class="slip-pt"><span>${card.pt}</span></div>` : ''}
+    ${foldBlock}
+  `;
+}
+
+function togglePrintOpt(key, sw) {
+  state.printOpts[key] = !state.printOpts[key];
+  sw.classList.toggle('on', state.printOpts[key]);
+  refreshSettingsPreview();
+}
+
+function setPrintOpt(key, val) {
+  state.printOpts[key] = val;
+  if (key === 'mana') {
+    document.getElementById('optManaSymbols').classList.toggle('active', val === 'symbols');
+    document.getElementById('optManaText').classList.toggle('active', val === 'text');
+  }
+  if (key === 'size') {
+    ['s', 'm', 'l'].forEach(k => document.getElementById('optSz' + k.toUpperCase()).classList.toggle('active', val === k));
+  }
+  refreshSettingsPreview();
+}
+
+function refreshSettingsPreview() {
+  const sample = CARDS.find(c => c.id === 'huntmaster');
+  renderThermalSlip(document.getElementById('settingsReceiptPreview'), sample);
+  if (state.stage.card) renderThermalSlip(document.getElementById('stageSlipContent'), state.stage.card);
+}
+
+// =========================================================
+// SEARCH & HISTORY & TABS
+// =========================================================
+function switchTab(tab) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+}
+
+function setSearchFilter(f, btn) {
+  state.searchFilter = f;
+  document.querySelectorAll('#searchFilters .type-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSearch();
+}
+
+function renderSearch() {
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const list = CARDS.filter(c => {
+    if (state.searchFilter === 'token' && c.layout !== 'token') return false;
+    if (state.searchFilter === 'creature' && !c.types.includes('creature')) return false;
+    if (state.searchFilter === 'dfc' && c.layout !== 'transform') return false;
+    if (state.searchFilter === 'land' && !c.types.includes('land')) return false;
+    if (!q) return true;
+    return c.name.toLowerCase().includes(q) || c.type.toLowerCase().includes(q) || c.oracle.toLowerCase().includes(q);
+  });
+  const el = document.getElementById('searchResults');
+  el.innerHTML = list.map(c => `
+    <div class="card-row" onclick="openStage(CARDS.find(x=>x.id==='${c.id}'), {startRevealed:true})">
+      <div class="card-thumb"><img src="${c.art}" alt="${c.name}" /></div>
+      <div class="card-row-meta">
+        <div class="card-row-name">${c.name}${c.layout === 'token' ? '<span class="token-tag">Token</span>' : ''}${c.layout === 'transform' ? '<span class="token-tag">DFC</span>' : ''}</div>
+        <div class="card-row-type">${c.type}</div>
+      </div>
+      <span class="cost-tag">${c.cost || '—'}</span>
+    </div>
+  `).join('') || `<div style="text-align:center; padding:40px 20px; color:var(--ink-2); font-size:13px;">No matching cards</div>`;
+}
+
+function renderHistory() {
+  document.getElementById('historyCountText').textContent = `${state.history.length} card${state.history.length === 1 ? '' : 's'}`;
+  const el = document.getElementById('historyList');
+  if (state.history.length === 0) {
+    el.innerHTML = `<div style="text-align:center; padding:48px 24px; color:var(--ink-2); font-size:13px;">No cards generated in this session yet.</div>`;
+    return;
+  }
+  el.innerHTML = state.history.map((h, i) => `
+    <div class="card-row" onclick="openStage(state.history[${i}].card, {startRevealed:true})">
+      <div class="card-thumb"><img src="${h.card.art}" alt="${h.card.name}" /></div>
+      <div class="mv-mini-disc">${h.mv}</div>
+      <div class="card-row-meta">
+        <div class="card-row-name">${h.card.name}</div>
+        <div class="card-row-type">${h.card.annotation === 'cast' ? 'Cast a copy' : 'Token copy'} · ${h.time}</div>
+      </div>
+      <button class="mini-reprint-btn" title="Reprint" onclick="event.stopPropagation(); showToast('Reprinting ${h.card.name}…')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      </button>
+    </div>
+  `).join('');
+}
+
+function clearHistory() {
+  state.history = [];
+  renderHistory();
+  renderPlay();
+  showToast('Session cleared — new game started');
+}
+
+// =========================================================
+// MODAL SHEETS (Rules, Printer, Custom Rules, Rulings, QR)
+// =========================================================
+function openSheet(kind) {
+  const title = document.getElementById('sheetTitle');
+  const body = document.getElementById('sheetBody');
+  if (kind === 'rules') {
+    title.textContent = 'How to Play Momir';
+    body.innerHTML = `
+      <div style="text-align:center;">
+        <img src="https://cards.scryfall.io/normal/front/f/5/f5ed5ad3-b970-4720-b23b-308a25f42887.jpg?1783944957" style="width:170px; border-radius:10px; box-shadow:0 8px 20px rgba(0,0,0,0.22);" alt="Momir Vig Avatar"/>
+      </div>
+      <div><strong>The Format</strong><br/>Each player plays a 60-card deck of basic lands and starts at 24 life. Once per turn at sorcery speed, pay <strong>{X}</strong> and discard a card to create a token copy of a random creature with mana value X.</div>
+      <div><strong>This App</strong><br/>Pick X on Generate and tap to draw uniformly from all 35,951 oracle cards (one entry per unique card). The card stays face-down until you tap to reveal.</div>
+      <div><strong>Custom Mode</strong><br/>Unlocks nonland card types, WUBRG+{C} subset pools, format/rarity filters, and nonbasic lands gated to X = ${state.landCost}.</div>
+    `;
+  } else if (kind === 'printer') {
+    title.textContent = 'Bluetooth Thermal Printer';
+    body.innerHTML = `
+      <div class="settings-group">
+        <div class="settings-row">
+          <div class="settings-row-text">
+            <span class="settings-row-title">${state.printerConnected ? 'MX06 Connected' : 'Not connected'}</span>
+            <span class="settings-row-sub">${state.printerConnected ? 'Battery 84% · Paper loaded' : 'Tap a nearby cat printer to pair'}</span>
+          </div>
+          <button class="last-pull-mini" onclick="setPrinter(!state.printerConnected); closeSheet();">${state.printerConnected ? 'Disconnect' : 'Connect MX06'}</button>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-text">
+            <span class="settings-row-title">GB01-48A2</span>
+            <span class="settings-row-sub">Nearby BLE device</span>
+          </div>
+          <button class="last-pull-mini" onclick="setPrinter(true); closeSheet(); showToast('Connected to GB01-48A2')">Pair</button>
+        </div>
+      </div>
+      <div style="font-size:12px; color:var(--ink-2);">Works with MX06, GB01/02/03, GT01, and MXW01-family 57mm thermal printers. No pairing is ever required to play screen-only.</div>
+    `;
+  } else if (kind === 'customRules') {
+    title.textContent = 'Custom Rules & Presets';
+    body.innerHTML = `
+      <div class="settings-group">
+        <div class="settings-row">
+          <div class="settings-row-text"><span class="settings-row-title">Format legality</span><span class="settings-row-sub">Restrict pool to a format</span></div>
+          <span style="color:var(--accent); font-weight:600;">${state.format} ▾</span>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-text"><span class="settings-row-title">Include nonbasic lands</span><span class="settings-row-sub">Available only at X = ${state.landCost}</span></div>
+          <div class="ios-switch ${state.landEnabled ? 'on' : ''}" onclick="state.landEnabled=!state.landEnabled; this.classList.toggle('on'); renderPlay();"></div>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-text"><span class="settings-row-title">No repeats per session</span><span class="settings-row-sub">Sample without replacement</span></div>
+          <div class="ios-switch ${state.noRepeats ? 'on' : ''}" onclick="state.noRepeats=!state.noRepeats; this.classList.toggle('on');"></div>
+        </div>
+      </div>
+      <div class="settings-section-title" style="margin:0;">Saved Presets</div>
+      <div class="settings-group">
+        <div class="settings-row" style="cursor:pointer" onclick="state.colors=new Set(['R','G','C']); state.format='All cards'; renderPlay(); closeSheet(); showToast('Applied Gruul Momir preset')">
+          <div class="settings-row-text"><span class="settings-row-title">Gruul Momir</span><span class="settings-row-sub">R/G + Colorless · All types</span></div>
+          <span style="color:var(--accent); font-weight:700;">Apply</span>
+        </div>
+        <div class="settings-row" style="cursor:pointer" onclick="state.colors=new Set(['W','U','B','R','G','C']); state.format='Pauper'; renderPlay(); closeSheet(); showToast('Applied Pauper Momir preset')">
+          <div class="settings-row-text"><span class="settings-row-title">Pauper Momir</span><span class="settings-row-sub">Commons only · Land @ X=3</span></div>
+          <span style="color:var(--accent); font-weight:700;">Apply</span>
+        </div>
+      </div>
+    `;
+  } else if (kind === 'rulings') {
+    const card = state.stage.card;
+    title.textContent = `Rulings · ${card.name}`;
+    body.innerHTML = card.rulings.map(r => `<div style="padding:10px 12px; background:var(--bg-elevated); border:1px solid var(--border); border-radius:12px;">${r}</div>`).join('')
+      + `<div style="font-size:11.5px; color:var(--ink-2);">Fetched on demand from Scryfall and cached locally by oracle ID.</div>`;
+  } else if (kind === 'qr') {
+    const card = state.stage.card;
+    title.textContent = 'Share at the Table';
+    body.innerHTML = `
+      <div class="qr-box">
+        <svg width="124" height="124" viewBox="0 0 25 25" fill="#111111">
+          <path d="M0 0h7v7H0V0zm1 1v5h5V1H1zm1 1h3v3H2V2zm16-2h7v7h-7V0zm1 1v5h5V1h-5zm1 1h3v3h-3V2zM0 18h7v7H0v-7zm1 1v5h5v-5H1zm1 1h3v3H2v-3zm7-19h2v2H9V1zm3 0h2v3h-2V1zm3 2h2v2h-2V3zM9 5h2v2H9V5zm3 1h3v2h-3V6zM1 9h3v2H1V9zm5 0h2v3H6V9zm3 1h3v2H9v-2zm5-1h2v3h-2V9zm4 0h3v2h-3V9zm4 1h3v3h-3v-3zM2 13h2v3H2v-3zm4 1h3v2H6v-2zm5-1h3v3h-3v-3zm5 1h2v2h-2v-2zm4 0h2v3h-2v-3zm-10 4h3v2h-3v-2zm5 0h2v3h-2v-3zm3 1h3v2h-3v-2zm-8 3h2v2h-2v-2zm4 0h3v2h-3v-2zm5 1h2v2h-2v-2zm3-2h2v4h-2v-4z"/>
+        </svg>
+      </div>
+      <div style="text-align:center;"><strong>${card.name}</strong><br/><span style="font-size:12px; color:var(--ink-2);">Scan to open Scryfall page &amp; rulings on another phone. On-screen only — never printed on the slip.</span></div>
+      <button class="generate-cta" style="height:44px; justify-content:center;" onclick="closeSheet(); showToast('Saved thermal token PNG to Photos')">Share Token Slip Image</button>
+    `;
+  }
+  document.getElementById('sheetBackdrop').classList.add('open');
+}
+
+function closeSheet() {
+  document.getElementById('sheetBackdrop').classList.remove('open');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// Showcase quick-jump scenarios
+function jumpScenario(name) {
+  closeSheet();
+  closeStage();
+  if (name === 'classic') {
+    switchTab('play');
+    setMode('classic');
+    state.mv = 4;
+    renderPlay();
+  } else if (name === 'custom') {
+    switchTab('play');
+    setMode('custom');
+    state.mv = 4;
+    state.selectedTypes = new Set(['all']);
+    state.landSelected = false;
+    state.colors = new Set(['W', 'U', 'B', 'R', 'G', 'C']);
+    renderPlay();
+  } else if (name === 'dfc') {
+    switchTab('play');
+    setPrinter(true);
+    state.printIntent = true;
+    renderPlay();
+    triggerGenerate(CARDS.find(c => c.id === 'huntmaster'));
+  } else if (name === 'slip') {
+    switchTab('play');
+    openStage(CARDS.find(c => c.id === 'huntmaster'), { startRevealed: true });
+    toggleStageSlip();
+  } else if (name === 'settings') {
+    switchTab('settings');
+    refreshSettingsPreview();
+  }
+}
+
+// Init
+renderPlay();
+renderSearch();
+renderHistory();
+refreshSettingsPreview();
+</script>
+</body>
+</html>

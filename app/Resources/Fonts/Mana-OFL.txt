@@ -1,0 +1,9 @@
+Mana font by Andrew Gioia
+https://mana.andrewgioia.com  ·  https://github.com/andrewgioia/mana
+
+Licensed under the SIL Open Font License, Version 1.1 (OFL-1.1).
+Full license text: https://scripts.sil.org/OFL
+(The OFL license is also embedded in the font's name table.)
+
+Mana symbols are trademarks of Wizards of the Coast; the Mana font is an
+independent, community-made glyph set used here as fan-content flavor.

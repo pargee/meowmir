@@ -1,0 +1,7 @@
+size 384x464
+name 6,6,372,34 threshold rot=false sz=large al=left lines=1
+cost 6,44,372,34 threshold rot=false sz=large al=right lines=1
+art 6,82,372,240 dither rot=false sz=medium al=left lines=0
+typeLine 6,326,372,26 threshold rot=false sz=medium al=left lines=1
+oracle 6,360,372,52 threshold rot=false sz=medium al=left lines=2
+powerToughness 6,424,372,34 threshold rot=false sz=large al=right lines=1
